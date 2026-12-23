@@ -1,0 +1,112 @@
+
+# =========================
+# GLOBAL
+# =========================
+
+add_newline = true
+command_timeout = 1000
+
+palette = "catppuccin_mocha"
+
+format = """
+$os\
+$directory\
+$git_branch\
+$git_status\
+$python\
+$nodejs\
+$rust\
+$cmd_duration\
+$line_break\
+$character"""
+
+# =========================
+# COLORS
+# =========================
+
+[palettes.catppuccin_mocha]
+background = "#1e1e2e"
+foreground = "#cdd6f4"
+blue = "#89b4fa"
+green = "#a6e3a1"
+red = "#f38ba8"
+yellow = "#f9e2af"
+mauve = "#cba6f7"
+peach = "#fab387"
+teal = "#94e2d5"
+muted = "#6c7086"
+
+# =========================
+# OS
+# =========================
+
+[os]
+disabled = false
+style = "bold blue"
+format = "[$symbol]($style)"
+
+[os.symbols]
+Arch = "  "
+
+# =========================
+# DIRECTORY
+# =========================
+
+[directory]
+style = "bold blue"
+format = "[$path]($style)[$read_only]($read_only_style) "
+truncation_length = 3
+truncation_symbol = "…/"
+truncate_to_repo = false
+read_only = " "
+home_symbol = "~"
+
+# =========================
+# GIT
+# =========================
+
+[git_branch]
+symbol = " "
+style = "mauve"
+format = "[$symbol$branch]($style) "
+
+[git_status]
+style = "yellow"
+format = "([$all_status$ahead_behind]($style) )"
+
+# =========================
+# PROGRAMMING
+# =========================
+
+[python]
+symbol = " "
+style = "yellow"
+format = "[$symbol$version]($style) "
+
+[nodejs]
+symbol = " "
+style = "green"
+format = "[$symbol$version]($style) "
+
+[rust]
+symbol = " "
+style = "peach"
+format = "[$symbol$version]($style) "
+
+# =========================
+# COMMAND DURATION
+# =========================
+
+[cmd_duration]
+min_time = 2000
+style = "yellow"
+format = "[󱎫 $duration]($style) "
+
+# =========================
+# PROMPT
+# =========================
+
+[character]
+success_symbol = "[❯](bold green)"
+error_symbol = "[❯](bold red)"
+vimcmd_symbol = "[❮](bold mauve)"

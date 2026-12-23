@@ -1,0 +1,84 @@
+* {
+    background: #1e1e2e;
+    surface:    #313244;
+    foreground: #cdd6f4;
+    muted:      #a6adc8;
+    accent:     #cba6f7;
+
+    background-color: transparent;
+    text-color: @foreground;
+    font: "Inter 11";
+}
+
+window {
+    location: center;
+    anchor: center;
+    width: 920px;
+    background-color: @background;
+    border: 2px;
+    border-color: @accent;
+    border-radius: 20px;
+    padding: 22px;
+}
+
+mainbox {
+    spacing: 18px;
+    children: [inputbar, listview];
+}
+
+inputbar {
+    background-color: @surface;
+    border-radius: 12px;
+    padding: 14px;
+    spacing: 12px;
+    children: [prompt, entry];
+}
+
+prompt {
+    text-color: @accent;
+    font: "Inter SemiBold 12";
+}
+
+entry {
+    placeholder: "Search wallpapers...";
+    placeholder-color: @muted;
+}
+
+listview {
+    columns: 3;
+    lines: 3;
+    spacing: 12px;
+    fixed-height: false;
+    scrollbar: false;
+    cycle: true;
+}
+
+element {
+    orientation: vertical;
+    padding: 8px;
+    spacing: 8px;
+    border: 2px;
+    border-color: transparent;
+    border-radius: 14px;
+    background-color: @surface;
+    children: [element-icon, element-text];
+}
+
+element selected {
+    border-color: @accent;
+    background-color: #45475a;
+}
+
+element-icon {
+    size: 256px;
+    horizontal-align: 0.5;
+}
+
+element-text {
+    horizontal-align: 0.5;
+    vertical-align: 0.5;
+}
+
+element-text selected {
+    text-color: @accent;
+}

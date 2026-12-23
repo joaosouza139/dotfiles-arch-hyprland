@@ -1,0 +1,10 @@
+configuration {
+    modi: "drun";
+    show-icons: true;
+    icon-theme: "Papirus-Dark";
+    drun-display-format: "{name}";
+    font: "JetBrainsMono Nerd Font Propo 12";
+    display-drun: "";
+}
+
+@theme "minimal"

@@ -1,0 +1,281 @@
+
+{
+    "reload_style_on_change": true,
+    "layer": "top",
+    "position": "top",
+    "spacing": 0,
+    "height": 46,
+    "margin-right": 10,
+    "margin-left": 10,
+    "margin-top": 2,
+
+    "modules-left": ["group/center4"],
+    "modules-center": ["hyprland/workspaces"],
+    "modules-right": ["group/center2"],
+
+    // ====================
+    // GROUPS
+    // ====================
+
+    "group/center4": {
+        "orientation": "inherit",
+        "modules": [
+            "custom/arch",
+            "custom/active_window",
+            "custom/separator#blank",
+            "custom/separator#dot",
+            "tray",
+            "network",
+            "bluetooth",
+            "pulseaudio",
+            "disk"
+        ]
+    },
+
+    "group/center2": {
+        "orientation": "inherit",
+        "modules": [
+            "custom/media",
+            "custom/separator#dot",
+            "custom/clock",
+            "group/right1",
+            "custom/power",
+            "custom/lock"
+        ]
+    },
+
+    "group/right1": {
+        "orientation": "inherit",
+        "modules": [
+            "battery"
+        ]
+    },
+
+    // ====================
+    // APPLICATION LAUNCHER
+    // ====================
+
+    "custom/arch": {
+        "format": "",
+        "on-click": "rofi -show drun",
+        "on-click-right": "kitty",
+        "tooltip-format": "Application Launcher"
+    },
+
+    // ====================
+    // ACTIVE WINDOW
+    // ====================
+
+    "custom/active_window": {
+        "exec": "~/.config/waybar/window.sh",
+        "return-type": "json",
+        "markup": true
+    },
+
+    // ====================
+    // WORKSPACES
+    // ====================
+
+    "hyprland/workspaces": {
+        "on-click": "activate",
+        "format": "{icon}",
+        "format-icons": {
+            "default": "",
+            "1": "<span size='13500'>󰲠</span>",
+            "2": "<span size='13500'>󰲢</span>",
+            "3": "<span size='13500'>󰲤</span>",
+            "4": "<span size='13500'>󰲦</span>",
+            "5": "<span size='13500'>󰲨</span>",
+            "6": "<span size='13500'>󰲪</span>",
+            "7": "<span size='13500'>󰲬</span>",
+            "8": "<span size='13500'>󰲮</span>",
+            "9": "<span size='13500'>󰲰</span>",
+            "10": "<span size='13500'>󰿬</span>"
+        },
+        "persistent-workspaces": {
+            "1": [],
+            "2": [],
+            "3": [],
+            "4": [],
+            "5": [],
+            "6": [],
+            "7": [],
+            "8": []
+        }
+    },
+
+    // ====================
+    // CLOCK
+    // ====================
+
+    "custom/clock": {
+        "exec": "~/.config/waybar/clock.sh",
+        "interval": 1,
+        "return-type": "json",
+        "tooltip": false
+    },
+
+    // ====================
+    // NETWORK
+    // ====================
+
+    "network": {
+        "format-icons": [
+            "󰤯",
+            "󰤟",
+            "󰤢",
+            "󰤥",
+            "󰤨"
+        ],
+        "format": "{icon}",
+        "format-wifi": "{icon}",
+        "format-ethernet": "<span size='11500'>󰌘</span>",
+        "format-disconnected": "<span size='11500'>󰤮</span>",
+        "tooltip-format-wifi": "{essid} ({frequency} GHz)\n⇣{bandwidthDownBytes}  ⇡{bandwidthUpBytes}",
+        "tooltip-format-ethernet": "⇣{bandwidthDownBytes}  ⇡{bandwidthUpBytes}",
+        "tooltip-format-disconnected": "Disconnected",
+        "interval": 3,
+        "spacing": 1,
+        "on-click": "kitty --class wifi-manager nmtui"
+    },
+
+    // ====================
+    // BLUETOOTH
+    // ====================
+
+    "bluetooth": {
+        "format": "<span size='11500'>󰂯</span>",
+        "format-disabled": "<span size='11500'>󰂲</span>",
+        "format-connected": "<span size='11500'></span>",
+        "format-no-controller": "",
+        "tooltip-format": "Devices connected: {num_connections}",
+        "on-click": "blueman-manager"
+    },
+
+    // ====================
+    // BATTERY
+    // ====================
+
+    "battery": {
+        "format": "{capacity}% {icon}",
+        "format-discharging": "{capacity}% {icon}",
+        "format-charging": "{capacity}% {icon}",
+        "format-plugged": "{capacity}% ",
+        "format-full": "󰂅",
+        "format-icons": {
+            "charging": [
+                "󰢜", "󰂆", "󰂇", "󰂈", "󰢝",
+                "󰂉", "󰢞", "󰂊", "󰂋", "󰂅"
+            ],
+            "default": [
+                "󰁺", "󰁻", "󰁼", "󰁽", "󰁾",
+                "󰁿", "󰂀", "󰂁", "󰂂", "󰁹"
+            ]
+        },
+        "tooltip-format-discharging": "{power:>1.0f}W↓ {capacity}%",
+        "tooltip-format-charging": "{power:>1.0f}W↑ {capacity}%",
+        "interval": 5,
+        "states": {
+            "warning": 20,
+            "critical": 10
+        }
+    },
+
+    // ====================
+    // AUDIO
+    // ====================
+
+    "pulseaudio": {
+        "format": "<span size='11500'>{icon}</span>",
+        "format-muted": "",
+        "on-click": "pavucontrol",
+        "on-click-right": "wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle",
+        "tooltip-format": "Volume: {volume}%",
+        "scroll-step": 5,
+        "format-icons": {
+            "default": [
+                " ",
+                " ",
+                " "
+            ]
+        }
+    },
+
+    // ====================
+    // SYSTEM TRAY
+    // ====================
+
+    "tray": {
+        "icon-size": 16,
+        "spacing": 8
+    },
+
+    // ====================
+    // MEDIA PLAYER
+    // ====================
+
+    "custom/media": {
+        "exec": "title=$(playerctl -p spotify metadata title 2>/dev/null); if [ -n \"$title\" ]; then printf '  %.25s\\n' \"$title\"; else echo '  No media'; fi",
+        "interval": 2,
+        "on-click": "playerctl -p spotify play-pause 2>/dev/null",
+        "on-click-right": "playerctl -p spotify next 2>/dev/null",
+        "on-click-middle": "playerctl -p spotify previous 2>/dev/null",
+        "on-scroll-up": "playerctl -p spotify previous 2>/dev/null",
+        "on-scroll-down": "playerctl -p spotify next 2>/dev/null",
+        "escape": true,
+        "tooltip": true
+    },
+
+    // ====================
+    // LOCK SCREEN
+    // ====================
+
+    "custom/lock": {
+        "format": "",
+        "on-click": "hyprlock",
+        "tooltip-format": "Lock screen"
+    },
+
+    // ====================
+    // POWER
+    // ====================
+
+    "custom/power": {
+    "format": "",
+    "on-click": "~/.config/waybar/power.sh",
+    "tooltip-format": "Shutdown"
+    },
+
+    // ====================
+    // SSD SYSTEM USAGE
+    // ====================
+
+    "disk": {
+    "interval": 30,
+    "path": "/",
+    "format": "󰋊  {free}",
+    "tooltip": true,
+    "tooltip-format": "Storage\n\nTotal: {total}\nUsed: {used}\nFree: {free}\nUsage: {percentage_used}%",
+    "on-click": "dolphin /",
+    "states": {
+        "warning": 80,
+        "critical": 95
+    }
+    },
+
+    // ====================
+    // SEPARATORS
+    // ====================
+
+    "custom/separator#blank": {
+        "format": " ",
+        "interval": "once",
+        "tooltip": false
+    },
+
+    "custom/separator#dot": {
+        "format": " ",
+        "interval": "once",
+        "tooltip": false
+    }
+}

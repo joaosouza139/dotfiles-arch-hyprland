@@ -1,0 +1,78 @@
+
+* {
+    bg:       #1e1e2e;
+    surface:  #313244;
+    fg:       #cdd6f4;
+    muted:    #a6adc8;
+    red:      #f38ba8;
+
+    background-color: transparent;
+    text-color: @fg;
+    font: "Inter 11";
+    border: 0px;
+}
+
+window {
+    location: center;
+    anchor: center;
+    width: 360px;
+    background-color: @bg;
+    border-radius: 18px;
+    padding: 22px;
+}
+
+mainbox {
+    children: [inputbar, message, listview];
+    spacing: 16px;
+}
+
+inputbar {
+    children: [prompt];
+}
+
+prompt {
+    font: "Inter SemiBold 18";
+    horizontal-align: 0.5;
+    text-color: @fg;
+}
+
+message {
+    padding: 0px 0px 6px 0px;
+}
+
+textbox {
+    text-color: @muted;
+    horizontal-align: 0.5;
+}
+
+listview {
+    lines: 1;
+    columns: 2;
+    fixed-height: true;
+    scrollbar: false;
+    spacing: 10px;
+}
+
+element {
+    padding: 12px;
+    border-radius: 10px;
+    background-color: @surface;
+    children: [element-text];
+}
+
+element-text {
+    horizontal-align: 0.5;
+    vertical-align: 0.5;
+    background-color: transparent;
+    text-color: inherit;
+}
+
+element normal.normal {
+    background-color: @surface;
+    text-color: @fg;
+}
+
+element selected.normal {
+    background-color: @red;
+    text-color: @bg;
+}

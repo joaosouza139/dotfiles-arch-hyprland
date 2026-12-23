@@ -1,0 +1,13 @@
+balena-etcher
+filmcraft
+hydra-launcher-bin
+lutris-git
+onlyoffice-bin
+qt6ct-kde
+sddm-silent-theme
+spicetify-cli
+spotify
+yacreader
+yay
+yay-debug
+zen-browser-bin
